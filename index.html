@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Escuelas Azules Chile — Portal de cultura oceánica y educación para docentes, investigadores y comunidades escolares de Chile."/>
+  <title>Escuelas Azules Chile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Arsenal:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Arsenal', serif; color: #1a1a1a; background: #fff; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* === TOKENS === */
+    :root {
+      --azul-profundo: #003F6B;
+      --azul-ola: #0077B6;
+      --azul-surf: #00B4D8;
+      --azul-laguna: #48CAE4;
+      --cian-espuma: #90E0EF;
+      --verde-algas: #06D6A0;
+      --coral: #FF6B6B;
+      --amarillo-sol: #FFD166;
+      --blanco-arena: #F0F8FF;
+      --gris-texto: #4a5568;
+      --radio: 10px;
+      --radio-lg: 16px;
+    }
+
+    /* === UTILIDADES === */
+    .poppins { font-family: 'Poppins', sans-serif; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* === NAVEGACIÓN === */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--azul-profundo);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-emblem {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--azul-ola);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-emblem svg { width: 22px; height: 22px; }
+    .nav-nombre {
+      font-family: 'Poppins', sans-serif; font-size: 15px;
+      font-weight: 700; color: var(--blanco-arena); line-height: 1.15;
+    }
+    .nav-nombre span {
+      display: block; font-size: 10px; font-weight: 400;
+      color: var(--cian-espuma); letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-family: 'Poppins', sans-serif; font-size: 13px;
+      color: rgba(240,248,255,0.65); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blanco-arena); }
+    .nav-cta {
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+      background: var(--verde-algas); color: var(--azul-profundo);
+      border: none; padding: 9px 20px; border-radius: var(--radio);
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+    .nav-menu-btn {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-menu-btn span {
+      display: block; width: 22px; height: 2px;
+      background: var(--blanco-arena); margin: 5px 0; border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* === HERO === */
+    .hero { background: var(--azul-profundo); padding: 72px 24px 0; overflow: hidden; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.3);
+      border-radius: 24px; padding: 6px 16px; margin-bottom: 24px;
+    }
+    .hero-chip svg { width: 14px; height: 14px; color: var(--azul-surf); flex-shrink: 0; }
+    .hero-chip span {
+      font-family: 'Poppins', sans-serif; font-size: 11px;
+      color: var(--azul-laguna); letter-spacing: 0.8px;
+    }
+    .hero h1 {
+      font-family: 'Poppins', sans-serif; font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; color: var(--blanco-arena); line-height: 1.15;
+      margin-bottom: 20px; max-width: 600px;
+    }
+    .hero h1 em { font-style: italic; color: var(--verde-algas); font-family: 'Arsenal', serif; }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 17px); color: rgba(240,248,255,0.68);
+      max-width: 480px; margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+    .btn-primario {
+      font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+      background: var(--verde-algas); color: var(--azul-profundo);
+      border: none; padding: 13px 28px; border-radius: var(--radio);
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-primario:hover { opacity: 0.88; }
+    .btn-secundario {
+      font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+      background: transparent; color: var(--blanco-arena);
+      border: 1px solid rgba(240,248,255,0.3); padding: 13px 28px;
+      border-radius: var(--radio); cursor: pointer; transition: border-color 0.2s;
+    }
+    .btn-secundario:hover { border-color: rgba(240,248,255,0.6); }
+    .hero-stats {
+      display: flex; gap: 40px; padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-n {
+      font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 700;
+      color: var(--blanco-arena); line-height: 1;
+    }
+    .stat-l { font-size: 13px; color: rgba(240,248,255,0.48); margin-top: 5px; }
+    .hero-wave { display: block; width: 100%; margin-top: 40px; line-height: 0; }
+
+    /* === SECCIONES BASE === */
+    .seccion { padding: 72px 24px; }
+    .seccion.fondo-suave { background: var(--blanco-arena); }
+    .seccion.fondo-oscuro { background: var(--azul-profundo); }
+    .s-eyebrow {
+      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--azul-ola); margin-bottom: 10px;
+    }
+    .fondo-oscuro .s-eyebrow { color: var(--azul-laguna); }
+    .s-titulo {
+      font-family: 'Poppins', sans-serif; font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700; color: var(--azul-profundo); margin-bottom: 10px; line-height: 1.25;
+    }
+    .fondo-oscuro .s-titulo { color: var(--blanco-arena); }
+    .s-bajada {
+      font-size: 16px; color: var(--gris-texto);
+      max-width: 540px; margin-bottom: 44px; line-height: 1.7;
+    }
+    .fondo-oscuro .s-bajada { color: rgba(240,248,255,0.6); }
+
+    /* === TARJETAS ACCESO RÁPIDO === */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: var(--radio-lg); padding: 28px 22px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--azul-ola); box-shadow: 0 4px 20px rgba(0,63,107,0.08); }
+    .card-icono {
+      width: 46px; height: 46px; border-radius: var(--radio);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .card-icono svg { width: 24px; height: 24px; }
+    .card-titulo {
+      font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+      color: var(--azul-profundo); margin-bottom: 8px;
+    }
+    .card-desc { font-size: 14px; color: var(--gris-texto); line-height: 1.6; }
+
+    /* === SECCIÓN DOCENTES === */
+    .docentes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .material {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(240,248,255,0.14);
+      border-radius: var(--radio); padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 10px; cursor: pointer; transition: background 0.2s;
+    }
+    .material:hover { background: rgba(255,255,255,0.12); }
+    .material-icono svg { width: 22px; height: 22px; color: var(--azul-surf); flex-shrink: 0; }
+    .material-titulo {
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+      color: var(--blanco-arena); margin-bottom: 3px;
+    }
+    .material-meta { font-size: 12px; color: rgba(240,248,255,0.4); }
+    .material-dl { margin-left: auto; flex-shrink: 0; }
+    .material-dl svg { width: 18px; height: 18px; color: rgba(240,248,255,0.35); }
+
+    /* === PRINCIPIOS === */
+    .principios-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    .principio {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: var(--radio); padding: 16px 18px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .principio-num {
+      font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700;
+      color: var(--azul-surf); flex-shrink: 0; line-height: 1;
+    }
+    .principio-texto { font-size: 13px; color: var(--gris-texto); line-height: 1.55; }
+
+    /* === MAPA === */
+    .mapa-placeholder {
+      background: var(--blanco-arena); border: 1px solid #cbd5e0;
+      border-radius: var(--radio-lg); height: 220px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    .mapa-placeholder svg { width: 48px; height: 48px; color: var(--azul-ola); opacity: 0.5; }
+    .mapa-placeholder p { font-size: 14px; color: var(--gris-texto); }
+    .regiones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .region-chip {
+      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 500;
+      padding: 5px 14px; border-radius: 20px; border: 1px solid;
+    }
+    .chip-azul { background: #EBF4FC; color: #0C447C; border-color: #B5D4F4; }
+    .chip-verde { background: #E8F8F3; color: #086344; border-color: #A8DFD0; }
+    .chip-coral { background: #FEF0F0; color: #9A2A2A; border-color: #F5C4C4; }
+
+    /* === NOTICIAS === */
+    .noticias-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+    }
+    .noticia {
+      border: 1px solid #e2e8f0; border-radius: var(--radio-lg);
+      overflow: hidden; background: #fff;
+      transition: box-shadow 0.2s;
+    }
+    .noticia:hover { box-shadow: 0 4px 20px rgba(0,63,107,0.08); }
+    .noticia-thumb {
+      height: 100px; display: flex; align-items: center;
+      justify-content: center;
+    }
+    .noticia-thumb svg { width: 40px; height: 40px; }
+    .noticia-cuerpo { padding: 16px; }
+    .noticia-tag {
+      font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .noticia-titulo {
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+      color: var(--azul-profundo); line-height: 1.45; margin-bottom: 8px;
+    }
+    .noticia-fecha { font-size: 12px; color: var(--gris-texto); }
+
+    /* === SURGENCIA === */
+    .surgencia {
+      background: var(--amarillo-sol); padding: 56px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .surgencia-titulo {
+      font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700;
+      color: var(--azul-profundo); margin-bottom: 6px;
+    }
+    .surgencia-desc { font-size: 15px; color: var(--azul-profundo); opacity: 0.72; }
+    .surgencia-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .surgencia-form input {
+      font-family: 'Arsenal', serif; font-size: 15px;
+      padding: 12px 18px; border-radius: var(--radio);
+      border: 1px solid rgba(0,63,107,0.2);
+      background: #fff; width: 240px;
+    }
+    .surgencia-form input:focus { outline: 2px solid var(--azul-ola); }
+    .surgencia-form button {
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+      background: var(--azul-profundo); color: var(--amarillo-sol);
+      border: none; padding: 12px 22px; border-radius: var(--radio);
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .surgencia-form button:hover { opacity: 0.88; }
+
+    /* === FOOTER === */
+    .footer { background: var(--azul-profundo); padding: 56px 24px 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px; max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+    .footer-nombre {
+      font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700;
+      color: var(--blanco-arena); margin-bottom: 10px;
+    }
+    .footer-desc {
+      font-size: 13px; color: rgba(240,248,255,0.48);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+    .footer-sellos { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sello {
+      font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 500;
+      background: rgba(255,255,255,0.07); color: rgba(240,248,255,0.5);
+      padding: 5px 12px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600;
+      color: rgba(240,248,255,0.85); letter-spacing: 0.8px;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; font-size: 13px;
+      color: rgba(240,248,255,0.45); margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--blanco-arena); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px; max-width: 1100px;
+      margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(240,248,255,0.28); }
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.14); }
+    .social-btn svg { width: 16px; height: 16px; color: rgba(240,248,255,0.5); }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-menu-btn { display: block; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .docentes-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .surgencia { flex-direction: column; }
+      .surgencia-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<header>
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo" aria-label="Escuelas Azules Chile — Inicio">
+        <div class="nav-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#90E0EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18 Q8 8 12 13 Q16 18 21 7"/>
+            <circle cx="12" cy="4" r="2" fill="#90E0EF" stroke="none"/>
+          </svg>
+        </div>
+        <div class="nav-nombre poppins">
+          Escuelas Azules Chile
+          <span>Red de cultura oceánica</span>
+        </div>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="#programa" role="listitem">El programa</a>
+        <a href="#docentes" role="listitem">Para docentes</a>
+        <a href="#cultura" role="listitem">Cultura oceánica</a>
+        <a href="#comunidad" role="listitem">Comunidad</a>
+        <a href="#contacto" role="listitem">Contacto</a>
+      </div>
+      <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+        Súmate →
+      </button>
+      <button class="nav-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio" aria-label="Presentación">
+  <div class="hero-inner">
+    <div class="hero-chip" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+      <span>Red Global de Escuelas Azules · UNESCO-COI</span>
+    </div>
+    <h1>El océano empieza<br>en <em>tu sala de clases</em></h1>
+    <p class="hero-sub">
+      Recursos pedagógicos, materiales descargables y comunidad para docentes que quieren construir cultura oceánica en sus escuelas — de norte a sur de Chile.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primario" onclick="document.getElementById('docentes').scrollIntoView({behavior:'smooth'})">
+        Explorar recursos docentes
+      </button>
+      <button class="btn-secundario" onclick="document.getElementById('programa').scrollIntoView({behavior:'smooth'})">
+        Conocer el programa
+      </button>
+    </div>
+    <div class="hero-stats" aria-label="Estadísticas del programa">
+      <div>
+        <div class="stat-n poppins">16</div>
+        <div class="stat-l">Regiones de Chile</div>
+      </div>
+      <div>
+        <div class="stat-n poppins">~100</div>
+        <div class="stat-l">Escuelas al 2030</div>
+      </div>
+      <div>
+        <div class="stat-n poppins">155+</div>
+        <div class="stat-l">Recursos bibliográficos</div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" aria-hidden="true">
+    <path d="M0,0 Q360,60 720,30 Q1080,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+<!-- QUÉ ENCONTRARÁS -->
+<section class="seccion" id="programa" aria-labelledby="programa-titulo">
+  <div class="container">
+    <p class="s-eyebrow">¿Qué encontrarás aquí?</p>
+    <h2 class="s-titulo" id="programa-titulo">Todo lo que necesitas para enseñar el océano</h2>
+    <p class="s-bajada">Un portal para docentes, investigadores, directivos y comunidades escolares de todo Chile.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icono" style="background:#E6F1FB;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <p class="card-titulo">Materiales docentes</p>
+        <p class="card-desc">Guías y planificaciones alineadas al currículum MINEDUC, por nivel y asignatura, listas para usar en clases.</p>
+      </div>
+      <div class="card">
+        <div class="card-icono" style="background:#E8F8F3;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#086344" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <p class="card-titulo">Mapa de escuelas</p>
+        <p class="card-desc">Red de escuelas azules certificadas a lo largo de Chile, de Arica a Magallanes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icono" style="background:#FAEEDA;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#633806" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <p class="card-titulo">Biblioteca oceánica</p>
+        <p class="card-desc">Más de 155 referencias anotadas sobre cultura oceánica y educación marina para investigadores y docentes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icono" style="background:#FEF0F0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9A2A2A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <p class="card-titulo">Certificación</p>
+        <p class="card-desc">Conoce el proceso de postulación y los criterios para convertirse en Escuela Azul certificada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA DOCENTES -->
+<section class="seccion fondo-oscuro" id="docentes" aria-labelledby="docentes-titulo">
+  <div class="container">
+    <div class="docentes-grid">
+      <div>
+        <p class="s-eyebrow">Para docentes</p>
+        <h2 class="s-titulo" id="docentes-titulo">Descarga y usa en clases</h2>
+        <p class="s-bajada">
+          Materiales listos para usar, alineados con los Objetivos de Aprendizaje del currículum nacional. Sin necesidad de adaptación previa.
+        </p>
+        <button class="btn-primario">Ver todos los materiales →</button>
+      </div>
+      <div>
+        <div class="material">
+          <div class="material-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div style="flex:1">
+            <p class="material-titulo">Guía de cultura oceánica · 1° a 3° básico</p>
+            <p class="material-meta">HGCS · PDF · 2024</p>
+          </div>
+          <div class="material-dl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </div>
+        <div class="material">
+          <div class="material-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div style="flex:1">
+            <p class="material-titulo">Guía de cultura oceánica · 4° a 6° básico</p>
+            <p class="material-meta">HGCS · PDF · 2024</p>
+          </div>
+          <div class="material-dl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </div>
+        <div class="material">
+          <div class="material-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div style="flex:1">
+            <p class="material-titulo">Planificación anual · todos los niveles</p>
+            <p class="material-meta">DOCX · Editable</p>
+          </div>
+          <div class="material-dl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </div>
+        <div class="material">
+          <div class="material-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div style="flex:1">
+            <p class="material-titulo">Presentación institucional EAC</p>
+            <p class="material-meta">PPTX · Para directivos</p>
+          </div>
+          <div class="material-dl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 PRINCIPIOS -->
+<section class="seccion fondo-suave" id="cultura" aria-labelledby="principios-titulo">
+  <div class="container">
+    <p class="s-eyebrow">Cultura oceánica</p>
+    <h2 class="s-titulo" id="principios-titulo">Los 7 principios del océano</h2>
+    <p class="s-bajada">Los principios que guían la educación oceánica en la Red Global de Escuelas Azules UNESCO-COI.</p>
+    <div class="principios-grid">
+      <div class="principio">
+        <div class="principio-num poppins">1</div>
+        <p class="principio-texto">El océano es el rasgo dominante de la Tierra y determina su habitabilidad</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">2</div>
+        <p class="principio-texto">El océano y la vida marina moldean las características de la Tierra</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">3</div>
+        <p class="principio-texto">El océano influye enormemente en el clima y el tiempo atmosférico</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">4</div>
+        <p class="principio-texto">El océano hace que la Tierra sea habitable para todos los seres vivos</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">5</div>
+        <p class="principio-texto">El océano sustenta una enorme diversidad de vida y ecosistemas</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">6</div>
+        <p class="principio-texto">El océano y la humanidad están inextricablemente conectados</p>
+      </div>
+      <div class="principio">
+        <div class="principio-num poppins">7</div>
+        <p class="principio-texto">El océano es en gran medida desconocido y la exploración continúa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA DE ESCUELAS -->
+<section class="seccion" id="comunidad" aria-labelledby="comunidad-titulo">
+  <div class="container">
+    <p class="s-eyebrow">Comunidad</p>
+    <h2 class="s-titulo" id="comunidad-titulo">Mapa de escuelas en Chile</h2>
+    <p class="s-bajada">Descubre las escuelas que forman parte de la red, región por región.</p>
+    <div class="mapa-placeholder" role="img" aria-label="Mapa de escuelas participantes próximamente disponible">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+      <p>Mapa interactivo · Próximamente disponible</p>
+    </div>
+    <div class="regiones" aria-label="Regiones representadas">
+      <span class="region-chip chip-azul">Región Metropolitana</span>
+      <span class="region-chip chip-verde">Valparaíso</span>
+      <span class="region-chip chip-coral">Biobío</span>
+      <span class="region-chip chip-azul">Antofagasta</span>
+      <span class="region-chip chip-verde">Los Lagos</span>
+      <span class="region-chip chip-coral">Magallanes</span>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="seccion fondo-suave" aria-labelledby="noticias-titulo">
+  <div class="container">
+    <p class="s-eyebrow">Novedades</p>
+    <h2 class="s-titulo" id="noticias-titulo">Últimas noticias de la comunidad</h2>
+    <p class="s-bajada">Actividades, lanzamientos y novedades de Escuelas Azules Chile.</p>
+    <div class="noticias-grid">
+      <article class="noticia">
+        <div class="noticia-thumb" style="background:#E6F1FB;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="1.5" stroke-linecap="round"><path d="M15 3H9a2 2 0 00-2 2v14a2 2 0 002 2h6a2 2 0 002-2V5a2 2 0 00-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <div class="noticia-cuerpo">
+          <p class="noticia-tag" style="color:#0077B6;">Lanzamiento</p>
+          <p class="noticia-titulo">Escuelas Azules Chile inicia su primera cohorte piloto 2027</p>
+          <p class="noticia-fecha">Junio 2026</p>
+        </div>
+      </article>
+      <article class="noticia">
+        <div class="noticia-thumb" style="background:#E8F8F3;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#086344" stroke-width="1.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div class="noticia-cuerpo">
+          <p class="noticia-tag" style="color:#3B6D11;">Recursos</p>
+          <p class="noticia-titulo">Nueva bibliografía anotada: 155 referencias de cultura oceánica</p>
+          <p class="noticia-fecha">Mayo 2026</p>
+        </div>
+      </article>
+      <article class="noticia">
+        <div class="noticia-thumb" style="background:#FAEEDA;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#633806" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <div class="noticia-cuerpo">
+          <p class="noticia-tag" style="color:#854F0B;">Red global</p>
+          <p class="noticia-titulo">Chile se integra a la Red Global de Escuelas Azules UNESCO-COI</p>
+          <p class="noticia-fecha">Abril 2026</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SURGENCIA -->
+<div class="surgencia" aria-labelledby="surgencia-titulo">
+  <div>
+    <p class="surgencia-titulo poppins" id="surgencia-titulo">Suscríbete a Surgencia</p>
+    <p class="surgencia-desc">El newsletter mensual de Escuelas Azules Chile sobre cultura oceánica y educación.</p>
+  </div>
+  <form class="surgencia-form" onsubmit="return false;" aria-label="Formulario de suscripción a Surgencia">
+    <input type="email" placeholder="tu@correo.cl" aria-label="Tu correo electrónico"/>
+    <button type="submit">Suscribirme</button>
+  </form>
+</div>
+
+<!-- CONTACTO -->
+<section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="container" style="text-align:center; max-width:560px;">
+    <p class="s-eyebrow">Contacto</p>
+    <h2 class="s-titulo" id="contacto-titulo">¿Tu escuela quiere sumarse?</h2>
+    <p class="s-bajada" style="margin: 0 auto 32px;">
+      Escuelas de todo Chile pueden postular a convertirse en Escuela Azul certificada. El proceso de postulación abre anualmente al cierre del año escolar.
+    </p>
+    <button class="btn-primario" style="font-size:15px; padding:14px 32px;">
+      Conocer el proceso de postulación →
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-nombre">Escuelas Azules Chile</p>
+      <p class="footer-desc">
+        Promoviendo la cultura oceánica en las comunidades escolares de Chile. Coordinación nacional de la Red Global de Escuelas Azules UNESCO-COI.
+      </p>
+      <div class="footer-sellos">
+        <span class="sello">UNESCO-COI</span>
+        <span class="sello">Red Global Escuelas Azules</span>
+        <span class="sello">Decenio del Océano 2021–2030</span>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Secciones del portal">
+      <h4>El portal</h4>
+      <a href="#programa">El programa</a>
+      <a href="#docentes">Para docentes</a>
+      <a href="#cultura">Cultura oceánica</a>
+      <a href="#comunidad">Comunidad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <nav class="footer-col" aria-label="Alianzas institucionales">
+      <h4>Alianzas</h4>
+      <a href="#">Academia de Acción Climática · 2811</a>
+      <a href="#">Fundación Ibáñez Atkinson</a>
+      <a href="#">PUCV · Centro de Derecho del Mar</a>
+      <a href="#contacto">Postular mi escuela</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Escuelas Azules Chile · Santiago, Chile</p>
+    <div class="footer-social" aria-label="Redes sociales">
+      <a href="#" class="social-btn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="Correo de contacto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
